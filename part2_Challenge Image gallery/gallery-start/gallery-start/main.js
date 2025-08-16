@@ -31,7 +31,17 @@ const imageAltTexts = [
   'pic5.jpg':'Large moth on a leaf',
 ];
 /* Looping through images */
-
+for (const filename of imageFilenames) {
+    const newImage = document.createElement('img');
+    newImage.src = `images/${filename}`;
+    newImage.alt = imageAltTexts[filename];
+    thumbBar.appendChild(newImage):
+    // Add event listener to change displayed image on click
+    newImage.addEventListener('click', () => {
+        displayedImage.src = newImage.src;
+        displayedImage.alt = newImage.alt;
+    });
+}
 const newImage = document.createElement('img');
 newImage.setAttribute('src', xxx);
 newImage.setAttribute('alt', xxx);
