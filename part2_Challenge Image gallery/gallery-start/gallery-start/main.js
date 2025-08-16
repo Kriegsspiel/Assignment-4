@@ -23,19 +23,19 @@ const imageFilenames = [
 ];
 
 /* Declaring the alternative text for each image file */
-const imageAltTexts = [
+const altTexts = {
   'pic1.jpg':'Closeup of a human eye',
   'pic2.jpg':'Rock that looks like a wave',
   'pic3.jpg':'Purple and white pansies',
   'pic4.jpg':'Section of wall from a pharoah\'s tomb',
-  'pic5.jpg':'Large moth on a leaf',
-];
+  'pic5.jpg':'Large moth on a leaf'
+};
 /* Looping through images */
 for (const filename of imageFilenames) {
     const newImage = document.createElement('img');
     newImage.src = `images/${filename}`;
-    newImage.alt = imageAltTexts[filename];
-    thumbBar.appendChild(newImage):
+    newImage.alt = altTexts[filename];
+    thumbBar.appendChild(newImage);
     // Add event listener to change displayed image on click
     newImage.addEventListener('click', () => {
         displayedImage.src = newImage.src;
