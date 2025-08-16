@@ -31,32 +31,43 @@ const insertX = ["Willy the Goblin", "Big Daddy", "Father Christmas"];
 const insertY = ["the soup kitchen", "Disneyland", "the White House"];
 const insertZ = ["spontaneously combusted", "melted into a puddle on the sidewalk", "turned into a slug and crawled away"];
 
-// 3. EVENT LISTENER AND PARTIAL FUNCTION DEFINITION //
+// 3. EVENT LISTENER AND FUNCTION DEFINITION //
 
 // When the "randomize" button is clicked, run the result() function
 randomize.addEventListener('click', result);
 
-// Function that builds and displays a new random story (partial version)
+// 4. COMPLETE THE RESULT FUNCTION //
+
+// Function that builds and displays a new random story
 function result() {
-  // If the user has typed a custom name, store it in 'name'
+  // Start with a copy of the base story
+  let newStory = storyText;
+
+  // Pick random values from the insert arrays
+  const xItem = randomValueFromArray(insertX);
+  const yItem = randomValueFromArray(insertY);
+  const zItem = randomValueFromArray(insertZ);
+
+  // Replace placeholders with random values
+  newStory = newStory.replace(/:insertx:/g, xItem);
+  newStory = newStory.replace(/:inserty:/g, yItem);
+  newStory = newStory.replace(/:insertz:/g, zItem);
+
+  // If the user has typed a custom name, replace "Bob" with it
   if (customName.value !== '') {
     const name = customName.value;
-    // Will later replace "Bob" with this name in the story
+    newStory = newStory.replace(/Bob/g, name);
   }
 
-  // If the UK radio button is selected, store converted values
+  // If the UK radio button is checked, convert units
   if (document.getElementById("uk").checked) {
-    // Convert the weight from pounds to stone and temperature from Fahrenheit to Celsius
-    const weight = Math.round(300 * 0.0714286) + " stone";
-    const temperature = Math.round((94 - 32) * 5 / 9) + " centigrade";
-
-    // Will later replace the default units in the story with converted ones
-    // Example placeholders — not yet functional until Part 4
-    // newStory = newStory.replace(/300 pounds/g, weight);
-    // newStory = newStory.replace(/94 degrees fahrenheit/g, temperature);
+    const weight = Math.round(300 * 0.0714286) + " stone"; // pounds → stones
+    const temperature = Math.round((94 - 32) * 5 / 9) + " centigrade"; // °F → °C
+    newStory = newStory.replace(/300 pounds/g, weight);
+    newStory = newStory.replace(/94 degrees fahrenheit/g, temperature);
   }
 
-  // These will later display the finished story once newStory is defined
-  story.textContent = ; 
+  // Display the final story in the <p> element
+  story.textContent = newStory;
   story.style.visibility = 'visible';
 }
